@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-121349-4305-oeis-a393857-scaled-reversion-mod-six",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A(x)=\\sum_{j\\ge 1}a(j)x^j\\in\\mathbb{Z}[[x]]$ be the ordinary generating series defined by the formal composition identity\n\n$$A\\!\\left(x-\\frac{xA(5x)}{5}\\right)=x.$$\n\nProve that $a(n)\\equiv 1\\pmod{6}$ for every integer $n\\ge 1$.",
+          "title": "Hanna’s modulo-six conjecture for OEIS A393857",
+          "value": "The congruence determines the whole generating series modulo $6$ as $x/(1-x)$."
+        },
+        "zh": {
+          "statement": "设 $A(x)=\\sum_{j\\ge 1}a(j)x^j\\in\\mathbb{Z}[[x]]$ 为下列形式复合恒等式所确定的普通生成级数。\n\n$$A\\!\\left(x-\\frac{xA(5x)}{5}\\right)=x.$$\n\n证明对每个整数 $n\\ge 1$，都有 $a(n)\\equiv 1\\pmod{6}$。",
+          "title": "Hanna 的 OEIS A393857 模六同余猜想",
+          "value": "该同余式确定了整个生成级数模 $6$ 后的结果，即 $x/(1-x)$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A393857, COMMENTS (%C), the sole conjecture. NAME (%N) and FORMULA (%F), item (1), give the generating equation. OFFSET (%O) and the start of FORMULA give the index range.",
+        "path": "README.md",
+        "prior_credit": "The OEIS entry credits Paul D. Hanna. The TrureTuring project formally proves the modulo-six congruence at every positive index in D5.S1.Recurrence.Invariants.ScaledReversionCongruence.hanna_a393857. Its generating equation and uniqueness declarations identify the integral series.",
+        "revision": "2a0b31519d1450a66c464e9c725b6280df0bfcd3",
+        "sha256": "22ae3ac53386f1a190611165b2ab4fd89ec880c5b4bc9958f29f27704e4b497f"
+      },
+      "state": "preparing",
+      "target_digest": "7693bcc022bec5ddbbdec44659690794fc0f499e228aafebe6d9ef07b98d9fbc"
+    }
+  }
 }
