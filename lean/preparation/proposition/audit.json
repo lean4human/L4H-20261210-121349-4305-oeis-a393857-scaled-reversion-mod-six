@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The expansion starts at degree one and imposes zero constant coefficient. No convergence or analytic radius assumption enters the formal identity.",
+      "clause": "integral-series",
+      "conclusion": "The asserted congruence concerns the coefficients of this very series, with the positive-index condition imposed in the final quantifier.",
+      "definitions": "PowerSeries ℤ represents integral ordinary formal power series. coeff j A is the coefficient a(j) in the displayed expansion.",
+      "dependencies": "Mathlib PowerSeries and its substitution module supply the formal series type and coefficient operations used by the target.",
+      "hypotheses": "The zero constant coefficient and the composition identity both restrict the universal series variable to the series specified by the source.",
+      "nonvacuity": "The pinned generating_equation specialized to q=5 gives an integral series with zero constant coefficient and the exact substitution identity.",
+      "quantifiers": "The ordinary generating series is uniquely specified by its defining identity. Quantifying over all integral series satisfying it captures that same sequence.",
+      "scope_and_credit": "The series is the one described by A393857 NAME and FORMULA lines 131 and 241–243. Paul D. Hanna is credited by the author line.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero has coefficient zero and is outside the congruence range. Index one remains within the conjecture and the defining equation gives linear coefficient one.",
+      "clause": "zero-constant",
+      "conclusion": "The condition selects the specified generating series and leaves the residue claim at every positive index as the conclusion.",
+      "definitions": "For a formal series, evaluation at the origin denotes its degree-zero coefficient, exactly expressed by constantCoeff A = 0.",
+      "dependencies": "PowerSeries.constantCoeff expresses the degree-zero coefficient directly. No external sequence values or additional assumptions are needed to state this condition.",
+      "hypotheses": "The source expansion begins at index one and fixes A(0)=0. The explicit Lean antecedent states this source condition verbatim in mathematical meaning.",
+      "nonvacuity": "The pinned generating_equation 5 contains constantCoeff (generatingSeries 5) = 0, so this antecedent is satisfied by the designated series.",
+      "quantifiers": "The condition is required of each integral series A in the universal quantifier before the congruence at all positive indices is asserted.",
+      "scope_and_credit": "This is an explicit consequence of the original expansion in FORMULA line 241. It preserves the offset and scope of Hanna’s conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The mk term begins with n=0 corresponding to a(1). Multiplication by X² makes the inner series constant coefficient zero and linear coefficient one.",
+      "clause": "integral-rescaling",
+      "conclusion": "The expression defines x−xA(5x)/5 in the substitution hypothesis used to identify the series whose coefficients must satisfy the congruence.",
+      "definitions": "With j=n+1, the coefficient 5^(j−1)a(j) becomes 5^n coeff(n+1) A. Multiplying by x gives X² * mk of these coefficients, yielding the documented inner series.",
+      "dependencies": "The operations X, powers and mk are standard Mathlib formal series operations. The pinned argument at lines 63–64 and inner at 221–222 have precisely this definition.",
+      "hypotheses": "Zero constant coefficient makes the factor five cancellation exact for every term of A(5x)/5. The fixed positive scale is five, and no divisibility side condition is missing.",
+      "nonvacuity": "The integral expression is defined for every A and is composable because its constant coefficient is zero. The pinned generating_equation 5 supplies a solution.",
+      "quantifiers": "The expression defines the inner series for each integral A. The coefficient parameter n of mk ranges over all natural numbers including zero.",
+      "scope_and_credit": "Cancellation is a formalization of A393857 FORMULA (1) with scale five. The scale-four companion conjectures in A393856 have distinct series and claims.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inner series starts with x and has no constant term, so substitution is defined and the linear coefficient of the outer series must be one.",
+      "clause": "composition",
+      "conclusion": "The equality is in the source direction A(inner)=x, exactly the equality demanded by the Lean target, with positive-index congruence as its consequence.",
+      "definitions": "A.subst (hannaA393857Inner A) is outer A composed with the inner series x−xA(5x)/5. X denotes the formal indeterminate.",
+      "dependencies": "Mathlib supports substitution of formal series with zero constant inner term. The pinned generating_equation and generating_unique confirm the source series identification.",
+      "hypotheses": "Both the zero constant coefficient and the stated equality are antecedents. As the inner constant is zero, formal substitution is defined without convergence assumptions.",
+      "nonvacuity": "The pinned generating_equation 5 gives existence with this equality and generating_unique 5 identifies every such series with generatingSeries 5.",
+      "quantifiers": "Each candidate integral series must satisfy the identity as an equality of complete formal power series before its coefficients are quantified.",
+      "scope_and_credit": "The equality comes from NAME line 131 and FORMULA (1) line 243. Other listed formulas and examples specify the same generating series and add no separate conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first index n=1 is included and index zero is excluded. Source examples list a(1)=1 and a(2)=1, and the assertion spans arbitrarily large positive indices.",
+      "clause": "positive-index-congruence",
+      "conclusion": "The target positively asserts coeff n A % (6 : ℤ) = 1, which is the exact residue, modulus and direction of the sole A393857 conjecture.",
+      "definitions": "coeff n A is a(n). For integer coefficients and positive modulus six, remainder equal to one is equivalent to a(n) congruent to one modulo six.",
+      "dependencies": "The modulo operation is integer remainder with positive modulus. The pinned generating_unique and hanna_a393857 suffice for the separate proof wrapper.",
+      "hypotheses": "The only index condition is 1 ≤ n, with the previously stated integral series and defining identity hypotheses. No primality, parity or finite bound is assumed.",
+      "nonvacuity": "There is an integral series satisfying the antecedents by generating_equation 5. The pinned hanna_a393857 covers every such positive index after the unique series identification.",
+      "quantifiers": "Every natural n with 1 ≤ n corresponds exactly to an integer index n≥1 in the source. Quantification is universal and has no upper cutoff.",
+      "scope_and_credit": "COMMENTS line 200 explicitly labels this claim a conjecture, with source author Paul D. Hanna. The TrureTuring theorem at lines 294–295 is the later formal solution.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3ef7ae8860da4b971a118b3672b707daf3d89bac171a93e3f7f5163a50e37e68",
+  "repository": "lean4human/L4H-20261210-121349-4305-oeis-a393857-scaled-reversion-mod-six",
+  "reviewer_operation": "site-review-XIsn0hvi6ldpE6IehcnUbYvgtbXMMVZMaDnMXg1k1yk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I independently read the fixed A393857 entry, including NAME, OFFSET, COMMENTS, FORMULA, EXAMPLE, PROG, CROSSREFS and AUTHOR, then compared the exact frozen README and Target.lean and decoded bilingual content. The sole source conjecture is the residue-one assertion at every positive index for the integral scale-five series. The five clauses exhaust the expansion, zero constant coefficient, exact canceled rescaling, defining composition and quantified conclusion. Other formulas are descriptions of the series. A393856 contains two distinct scale-four conjectures, which have separate source coordinates and do not enlarge this target. The fixed existence and uniqueness declarations identify the source series, while hanna_a393857 establishes the complete positive conjecture.",
+  "source_digest": "22ae3ac53386f1a190611165b2ab4fd89ec880c5b4bc9958f29f27704e4b497f",
+  "target_id": "proposition"
+}
