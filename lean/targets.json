@@ -24,6 +24,30 @@
           "value": "该同余式确定了整个生成级数模 $6$ 后的结果，即 $x/(1-x)$。"
         }
       },
+      "review": {
+        "boundary_cases": "At n=0 the coefficient is zero and the congruence does not apply. At n=1 the coefficient is covered. The inner constant coefficient vanishes and its linear coefficient is one.",
+        "correspondence": {
+          "conclusion": "All positive natural indices satisfy the integer remainder equation coeff n A % 6 = 1, equivalent to the congruence for all integer indices n≥1 in the OEIS comment.",
+          "correspondence": "The five source clauses are exact substrings of the frozen original README and paired with exact Target.lean fragments. Both decoded language versions preserve each mathematical condition and the direction of composition.",
+          "definitions": "A is an integral ordinary formal power series beginning in degree one. Its inner substitution is X−X²*mk(n↦5^n*coeff(n+1) A), the integral expression for x−xA(5x)/5.",
+          "hypotheses": "The frozen hypothesis constantCoeff A = 0 captures the expansion starting at one. A.subst (hannaA393857Inner A) = X captures precisely the defining composition.",
+          "reviewer": "site-review-XIsn0hvi6ldpE6IehcnUbYvgtbXMMVZMaDnMXg1k1yk",
+          "scope": "The sole conjecture in A393857 asks the modulo-six assertion for scale five, with no restricted index range beyond positivity. The separate scale-four modulo-five and parity conjectures are located in A393856 COMMENTS.",
+          "source_statement": "A393857 NAME at line 131, OFFSET at 184, COMMENTS at 200, and FORMULA at 241–243 specify the integral generating series and conjecture a(n) ≡ 1 modulo 6 for every n≥1."
+        },
+        "dependencies": "The frozen target imports Mathlib.RingTheory.PowerSeries.Substitution. The separate solution imports the pinned TrureTuring module and uses the definition of inner, generating_unique, generatingSeries and hanna_a393857.",
+        "domains": "Formal series are over ℤ, and positive integer source indices correspond to natural numbers at least one. The modulus is the composite positive integer six.",
+        "evidence": {
+          "audit_sha256": "663012ac8d8bbc86b8096934c1c9d5878405e01bf5c8b11ecc38a90d33da4452",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3ef7ae8860da4b971a118b3672b707daf3d89bac171a93e3f7f5163a50e37e68"
+        },
+        "nonvacuity": "Pinned generating_equation 5 supplies the integral series with the exact equation and zero constant coefficient. Pinned generating_unique 5 identifies all solutions with this series.",
+        "preparer": "site-publication-2a0b31519d1450a66c464e9c725b6280df0bfcd3",
+        "reviewer": "site-review-XIsn0hvi6ldpE6IehcnUbYvgtbXMMVZMaDnMXg1k1yk",
+        "source_sha256": "22ae3ac53386f1a190611165b2ab4fd89ec880c5b4bc9958f29f27704e4b497f",
+        "target_digest": "7693bcc022bec5ddbbdec44659690794fc0f499e228aafebe6d9ef07b98d9fbc"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "2a0b31519d1450a66c464e9c725b6280df0bfcd3",
         "sha256": "22ae3ac53386f1a190611165b2ab4fd89ec880c5b4bc9958f29f27704e4b497f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7693bcc022bec5ddbbdec44659690794fc0f499e228aafebe6d9ef07b98d9fbc"
     }
   }

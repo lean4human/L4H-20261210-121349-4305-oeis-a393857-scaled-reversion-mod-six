@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)=\\sum_{j\\ge 1}a(j)x^j\\in\\mathbb{Z}[[x]]$ be the ordinary generating series",
+      "id": "integral-series",
+      "lean_fragment": "∀ (A : PowerSeries ℤ), constantCoeff A = 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The expansion starts at degree $1$, so $A(0)=0$.",
+      "id": "zero-constant",
+      "lean_fragment": "constantCoeff A = 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The quotient $A(5x)/5$ denotes the integral series $\\sum_{j\\ge 1}5^{j-1}a(j)x^j$.",
+      "id": "integral-rescaling",
+      "lean_fragment": "X - X ^ 2 * mk (fun n => (5 : ℤ) ^ n * coeff (n + 1) A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$A\\!\\left(x-\\frac{xA(5x)}{5}\\right)=x.$$",
+      "id": "composition",
+      "lean_fragment": "A.subst (hannaA393857Inner A) = X →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $a(n)\\equiv 1\\pmod{6}$ for every integer $n\\ge 1$.",
+      "id": "positive-index-congruence",
+      "lean_fragment": "∀ (n : ℕ), 1 ≤ n → coeff n A % (6 : ℤ) = 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2a0b31519d1450a66c464e9c725b6280df0bfcd3",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the defining composition over integral formal power series through exact coefficientwise cancellation of the factor five, and retains the congruence at every positive index. The pinned TrureTuring generating_unique and hanna_a393857 declarations provide an applicable complete proof.",
+      "credit": "Paul D. Hanna is the author credited in OEIS A393857, whose AUTHOR line is dated 11 March 2026 and whose sole COMMENTS conjecture asks the modulo-six statement. The later formal proof is credited to TrureTuring at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "Hanna’s scaled-reversion generating equation defines an integral sequence whose coefficients are conjectured to have a uniform residue modulo six. The claim determines its entire generating series modulo six as the geometric series x/(1−x).",
+      "statement": "Let $A(x)=\\sum_{j\\ge 1}a(j)x^j\\in\\mathbb{Z}[[x]]$ be the ordinary generating series defined by the formal composition identity\n\n$$A\\!\\left(x-\\frac{xA(5x)}{5}\\right)=x.$$\n\nProve that $a(n)\\equiv 1\\pmod{6}$ for every integer $n\\ge 1$.",
+      "title": "Hanna’s modulo-six conjecture for OEIS A393857"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 命题在整系数形式幂级数内逐项消去缩放因子五，再保留原复合恒等式及所有正下标的同余结论。固定 TrureTuring 的存在唯一性与模六定理给出完整适用的证明。",
+      "credit": "OEIS A393857 作者栏署名 Paul D. Hanna，日期为 2026 年 3 月 11 日，评论栏唯一猜想即本题。后续形式化解答归功于 TrureTuring 的固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4。",
+      "motivation": "Hanna 的缩放反演生成方程确定了一个整数数列。猜想断言每个正下标的系数模六均为一，从而确定整个生成级数模六后的等比级数。",
+      "statement": "设 $A(x)=\\sum_{j\\ge 1}a(j)x^j\\in\\mathbb{Z}[[x]]$ 为下列形式复合恒等式所确定的普通生成级数。\n\n$$A\\!\\left(x-\\frac{xA(5x)}{5}\\right)=x.$$\n\n证明对每个整数 $n\\ge 1$，都有 $a(n)\\equiv 1\\pmod{6}$。",
+      "title": "Hanna 的 OEIS A393857 模六同余猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-121349-4305-oeis-a393857-scaled-reversion-mod-six",
+  "review_scope": {
+    "boundary_cases": "At n=0 the coefficient is zero and the congruence does not apply. At n=1 the coefficient is covered. The inner constant coefficient vanishes and its linear coefficient is one.",
+    "correspondence": {
+      "conclusion": "All positive natural indices satisfy the integer remainder equation coeff n A % 6 = 1, equivalent to the congruence for all integer indices n≥1 in the OEIS comment.",
+      "correspondence": "The five source clauses are exact substrings of the frozen original README and paired with exact Target.lean fragments. Both decoded language versions preserve each mathematical condition and the direction of composition.",
+      "definitions": "A is an integral ordinary formal power series beginning in degree one. Its inner substitution is X−X²*mk(n↦5^n*coeff(n+1) A), the integral expression for x−xA(5x)/5.",
+      "hypotheses": "The frozen hypothesis constantCoeff A = 0 captures the expansion starting at one. A.subst (hannaA393857Inner A) = X captures precisely the defining composition.",
+      "reviewer": "site-review-XIsn0hvi6ldpE6IehcnUbYvgtbXMMVZMaDnMXg1k1yk",
+      "scope": "The sole conjecture in A393857 asks the modulo-six assertion for scale five, with no restricted index range beyond positivity. The separate scale-four modulo-five and parity conjectures are located in A393856 COMMENTS.",
+      "source_statement": "A393857 NAME at line 131, OFFSET at 184, COMMENTS at 200, and FORMULA at 241–243 specify the integral generating series and conjecture a(n) ≡ 1 modulo 6 for every n≥1."
+    },
+    "dependencies": "The frozen target imports Mathlib.RingTheory.PowerSeries.Substitution. The separate solution imports the pinned TrureTuring module and uses the definition of inner, generating_unique, generatingSeries and hanna_a393857.",
+    "domains": "Formal series are over ℤ, and positive integer source indices correspond to natural numbers at least one. The modulus is the composite positive integer six.",
+    "nonvacuity": "Pinned generating_equation 5 supplies the integral series with the exact equation and zero constant coefficient. Pinned generating_unique 5 identifies all solutions with this series.",
+    "preparer": "site-publication-2a0b31519d1450a66c464e9c725b6280df0bfcd3",
+    "reviewer": "site-review-XIsn0hvi6ldpE6IehcnUbYvgtbXMMVZMaDnMXg1k1yk",
+    "source_sha256": "22ae3ac53386f1a190611165b2ab4fd89ec880c5b4bc9958f29f27704e4b497f",
+    "target_digest": "7693bcc022bec5ddbbdec44659690794fc0f499e228aafebe6d9ef07b98d9fbc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A393857, COMMENTS (%C), the sole conjecture. NAME (%N) and FORMULA (%F), item (1), give the generating equation. OFFSET (%O) and the start of FORMULA give the index range.",
+    "path": "README.md",
+    "prior_credit": "The OEIS entry credits Paul D. Hanna. The TrureTuring project formally proves the modulo-six congruence at every positive index in D5.S1.Recurrence.Invariants.ScaledReversionCongruence.hanna_a393857. Its generating equation and uniqueness declarations identify the integral series.",
+    "revision": "2a0b31519d1450a66c464e9c725b6280df0bfcd3",
+    "sha256": "22ae3ac53386f1a190611165b2ab4fd89ec880c5b4bc9958f29f27704e4b497f"
+  },
+  "source_digest": "22ae3ac53386f1a190611165b2ab4fd89ec880c5b4bc9958f29f27704e4b497f",
+  "sources": {
+    "README.md": {
+      "sha256": "22ae3ac53386f1a190611165b2ab4fd89ec880c5b4bc9958f29f27704e4b497f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Substitution\n\nopen PowerSeries\n\n/-- The substitution series for A393857 with the factor of five canceled. -/\nnoncomputable def hannaA393857Inner (A : PowerSeries ℤ) : PowerSeries ℤ :=\n  X - X ^ 2 * mk (fun n => (5 : ℤ) ^ n * coeff (n + 1) A)\n\n/-- Every positive-degree coefficient of the defining series is one modulo six. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (A : PowerSeries ℤ), constantCoeff A = 0 →\n    A.subst (hannaA393857Inner A) = X →\n    ∀ (n : ℕ), 1 ≤ n → coeff n A % (6 : ℤ) = 1\n",
+    "state": "preparing",
+    "target_digest": "7693bcc022bec5ddbbdec44659690794fc0f499e228aafebe6d9ef07b98d9fbc"
+  },
+  "target_id": "proposition"
+}
